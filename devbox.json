@@ -13,7 +13,7 @@
   ],
   "shell": {
     "init_hook": [
-      "export PATH=\"$HOME/.local/bin:$HOME/.npm-global/bin:$PATH\"",
+      "for d in \"$HOME/.npm-global/bin\" \"$HOME/.local/bin\"; do case \":$PATH:\" in *\":$d:\"*) ;; *) PATH=\"$d:$PATH\" ;; esac; done; export PATH",
       "if [ -n \"$USE_VALS\" ]; then eval \"$(vals env -export -f .env.vals.yaml)\"; fi",
       "if [ -f .env ]; then source .env; fi"
     ],
